@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>indie building breakfast — 141 e houston, 9am</title>
+<meta name="description" content="an in-real-life indie builder breakfast at 141 east houston street. nyc only. bring a laptop and the thing you're shipping.">
+<meta property="og:title" content="indie building breakfast">
+<meta property="og:description" content="141 e houston · 9am · nyc only · bring your laptop">
+<meta property="og:image" content="/hero.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#f4ede0; --bg1:#f9f6ef; --bg2:#fffefe;
+  --ink0:#1a1a1a; --ink1:#3b3a38; --ink-mute:#7c7973;
+  --line:#d3cdc2; --line-strong:#b3aea5;
+  --accent:#e8472b; --accent-soft:#efab98; --glow:#e8472b66;
+  --display:'Fraunces', 'Tiempos Headline', Georgia, serif;
+  --body:'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg0); color:var(--ink0);
+  font-family:var(--body); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden; min-height:100dvh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/></svg>");
+  opacity:.06; mix-blend-mode:multiply;
+}
+img{max-width:100%; display:block}
+a{color:inherit}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-mute); margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.wrap{max-width:980px; margin:0 auto; padding:0 max(20px, env(safe-area-inset-left))}
+
+/* ==== gate ==== */
+#gate-overlay{
+  position:fixed; inset:0; z-index:1000; background:var(--bg0);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:max(40px, env(safe-area-inset-top)) 24px max(40px, env(safe-area-inset-bottom));
+  text-align:center; transition:opacity .6s ease;
+}
+#gate-overlay::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='8'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/></svg>");
+  opacity:.06; mix-blend-mode:multiply;
+}
+#gate-overlay.hide{opacity:0; pointer-events:none}
+.gate-mark{font-family:var(--mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-mute); margin-bottom:36px; position:relative; z-index:1}
+.gate-mark .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:10px;vertical-align:1px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.gate-h{
+  font-family:var(--display); font-weight:600; font-style:italic;
+  font-size:clamp(38px, 7vw, 78px); line-height:1.02; letter-spacing:-.015em;
+  margin:0 0 22px; max-width:14ch; color:var(--ink0); position:relative; z-index:1;
+}
+.gate-h em{font-style:italic; color:var(--accent)}
+.gate-sub{
+  max-width:46ch; font-size:clamp(15px,2.2vw,18px); line-height:1.55;
+  color:var(--ink1); margin:0 0 38px; position:relative; z-index:1;
+}
+.gate-actions{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; position:relative; z-index:1}
+button, .btn{
+  font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+  background:var(--ink0); color:var(--bg1); border:none; padding:18px 26px; min-height:50px;
+  cursor:pointer; border-radius:0; transition:all .15s ease; text-decoration:none;
+  display:inline-flex; align-items:center; gap:10px;
+}
+button:hover, .btn:hover{background:var(--accent); color:var(--bg2); transform:translateY(-1px)}
+button.ghost, .btn.ghost{background:transparent; color:var(--ink0); border:1px solid var(--ink0)}
+button.ghost:hover, .btn.ghost:hover{background:var(--ink0); color:var(--bg1)}
+button:disabled{opacity:.5; cursor:wait}
+.gate-status{
+  font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--ink-mute);
+  margin-top:24px; min-height:18px; position:relative; z-index:1;
+}
+.gate-status.ok{color:#1f7a3a}
+.gate-status.err{color:var(--accent)}
+.gate-fine{
+  font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-mute); margin-top:48px; max-width:42ch; position:relative; z-index:1;
+}
+.gate-fine a{color:var(--ink1); text-decoration:underline; text-underline-offset:3px}
+
+/* ==== body content (gated) ==== */
+#content{opacity:0; visibility:hidden; transition:opacity .6s ease .1s}
+#content.show{opacity:1; visibility:visible}
+
+/* nav */
+nav.top{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:24px max(20px, env(safe-area-inset-left)); position:relative; z-index:5;
+  border-bottom:1px solid var(--line);
+}
+nav.top .brand{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; display:flex; align-items:center; gap:10px}
+nav.top .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+nav.top .meta{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute)}
+@media (max-width: 540px){ nav.top .meta{display:none} }
+
+/* hero */
+.hero{
+  padding:80px max(20px, env(safe-area-inset-left)) 60px;
+  position:relative; z-index:5;
+}
+.hero .kicker{
+  font-family:var(--mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-mute); margin-bottom:32px; display:flex; align-items:center; gap:10px;
+}
+.hero .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{
+  font-family:var(--display); font-weight:600; font-size:clamp(44px,9vw,108px);
+  line-height:.96; letter-spacing:-.025em; margin:0 0 28px; max-width:14ch;
+}
+.hero h1 em{font-style:italic; color:var(--accent); font-weight:600}
+.hero p.lede{
+  font-family:var(--display); font-weight:400; font-size:clamp(20px,3vw,28px);
+  line-height:1.4; max-width:34ch; color:var(--ink1); margin:0 0 40px;
+}
+.hero-image{
+  margin:60px 0 0; border:1px solid var(--line); aspect-ratio:16/9; overflow:hidden;
+  background:var(--bg1);
+}
+.hero-image img{width:100%; height:100%; object-fit:cover; filter:contrast(1.04) saturate(1.05)}
+
+/* sections */
+section.composed{
+  padding:80px max(20px, env(safe-area-inset-left));
+  position:relative; z-index:5; border-top:1px solid var(--line);
+}
+section.composed h2{
+  font-family:var(--display); font-weight:600; font-style:italic;
+  font-size:clamp(30px,5vw,52px); line-height:1.05; letter-spacing:-.015em;
+  margin:0 0 30px; max-width:18ch;
+}
+section.composed p{font-size:17px; line-height:1.65; color:var(--ink1); max-width:64ch; margin:0 0 18px}
+
+/* manifesto */
+.composed-manifesto p{font-size:clamp(18px,2.4vw,22px); line-height:1.55; color:var(--ink0); max-width:48ch}
+
+/* invite block */
+.invite-card{
+  border:1px solid var(--line); padding:48px 36px; background:var(--bg1);
+  display:grid; grid-template-columns:1.2fr 1fr; gap:48px; margin-top:24px; align-items:center;
+}
+.invite-card .lines{font-family:var(--display); font-size:clamp(22px,3vw,32px); line-height:1.4; color:var(--ink0)}
+.invite-card .lines .row{display:flex; align-items:baseline; gap:14px; padding:8px 0; border-bottom:1px dashed var(--line)}
+.invite-card .lines .row:last-child{border-bottom:none}
+.invite-card .lines .row .num{font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--ink-mute); min-width:30px}
+.invite-card .map{aspect-ratio:4/5; overflow:hidden; border:1px solid var(--line); background:var(--bg2)}
+.invite-card .map img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){ .invite-card{grid-template-columns:1fr; padding:32px 22px; gap:32px} }
+
+/* list-grid */
+.list-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:0; margin-top:30px; border-top:1px solid var(--line); border-left:1px solid var(--line)}
+.list-grid .item{padding:32px 28px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); position:relative}
+.list-grid .item .num{font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--ink-mute); margin-bottom:14px; display:flex; align-items:center; gap:8px}
+.list-grid .item .num .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.list-grid .item .label{font-family:var(--display); font-size:24px; line-height:1.2; margin-bottom:8px; color:var(--ink0)}
+.list-grid .item .note{font-family:var(--mono); font-size:12px; color:var(--ink-mute); letter-spacing:.04em}
+@media (max-width:640px){ .list-grid{grid-template-columns:1fr} }
+
+.bench-img{margin:48px 0 0; aspect-ratio:3/2; overflow:hidden; border:1px solid var(--line)}
+.bench-img img{width:100%;height:100%;object-fit:cover; filter:contrast(1.05) saturate(1.05)}
+
+/* RSVP form */
+.rsvp-form{
+  margin-top:36px; max-width:640px; display:grid; gap:18px;
+  border:1px solid var(--ink0); padding:36px 32px; background:var(--bg1);
+}
+.field{display:flex; flex-direction:column; gap:8px}
+.field label{font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink1)}
+.field input, .field textarea{
+  font-family:var(--body); font-size:17px; padding:14px 16px; min-height:50px;
+  border:1px solid var(--line); background:var(--bg2); color:var(--ink0); border-radius:0;
+  resize:vertical;
+}
+.field input:focus, .field textarea:focus{outline:2px solid var(--accent); outline-offset:-2px; border-color:var(--accent)}
+.field textarea{min-height:110px; line-height:1.5}
+.voice-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:6px}
+.voice-row .hint{font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--ink-mute)}
+.mic-btn{background:var(--accent); color:var(--bg2)}
+.mic-btn:hover{background:var(--ink0)}
+.mic-btn.on{background:var(--ink0); animation:pulse 1.4s ease-in-out infinite}
+.submit-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:8px}
+.form-status{font-family:var(--mono); font-size:12px; color:var(--ink-mute); letter-spacing:.06em}
+.form-status.ok{color:#1f7a3a}
+.form-status.err{color:var(--accent)}
+
+/* wall */
+.wall{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:18px; margin-top:30px}
+.wall .card{
+  border:1px solid var(--line); padding:24px 22px; background:var(--bg1); position:relative;
+  display:flex; flex-direction:column; gap:10px; min-height:130px;
+}
+.wall .card::before{content:"✦"; position:absolute; top:14px; right:16px; color:var(--accent); font-size:14px}
+.wall .card .name{font-family:var(--display); font-size:22px; line-height:1.15; color:var(--ink0)}
+.wall .card .building{font-size:15px; line-height:1.5; color:var(--ink1); flex:1}
+.wall .card .ts{font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--ink-mute); text-transform:uppercase}
+.wall-empty{font-family:var(--display); font-style:italic; font-size:22px; color:var(--ink-mute); padding:60px 0; text-align:center; border:1px dashed var(--line)}
+
+/* cta-band */
+.cta-band{
+  margin:80px max(20px, env(safe-area-inset-left)) 0;
+  padding:80px 36px; background:var(--ink0); color:var(--bg1); text-align:center;
+}
+.cta-band .egg{max-width:120px; margin:0 auto 28px; aspect-ratio:1; overflow:hidden; border-radius:50%}
+.cta-band .egg img{width:100%;height:100%;object-fit:cover}
+.cta-band h2{font-family:var(--display); font-weight:600; font-style:italic; font-size:clamp(28px,5vw,48px); line-height:1.1; color:var(--bg2); margin:0 0 18px; max-width:24ch; margin-left:auto; margin-right:auto}
+.cta-band p{color:#bcb6a7; max-width:42ch; margin:0 auto 30px}
+.cta-band .btn{background:var(--accent); color:var(--bg2)}
+.cta-band .btn:hover{background:var(--bg2); color:var(--ink0)}
+
+/* footer */
+footer{
+  padding:60px max(20px, env(safe-area-inset-left)) 80px; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-mute); display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  position:relative; z-index:5;
+}
+footer .left{display:flex; align-items:center; gap:10px}
+footer .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* watermark */
+.watermark{
+  position:fixed; bottom:14px; right:14px; display:inline-flex; align-items:center; gap:6px;
+  padding:6px 12px 6px 8px; background:rgba(19,19,19,.8); backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.08); border-radius:999px;
+  color:#a8a4ac; font:11px/1 'Inter', sans-serif; letter-spacing:.16em; text-decoration:none;
+  text-transform:uppercase; z-index:9999;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- =========== GATE =========== -->
+<div id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-h">
+  <div class="gate-mark"><span class="dot"></span> NEW YORK CITY ONLY · IRL · ENTRY GATE</div>
+  <h1 id="gate-h" class="gate-h">first, prove you're <em>in new york.</em></h1>
+  <p class="gate-sub">this is an in-real-life thing. no zoom, no livestream. tap below, allow location. if you're inside the five boroughs, the door opens.</p>
+  <div class="gate-actions">
+    <button id="gate-go" type="button">Verify my location →</button>
+    <button id="gate-honor" type="button" class="ghost">i'm in nyc — let me in</button>
+  </div>
+  <div id="gate-status" class="gate-status" aria-live="polite"></div>
+  <div class="gate-fine">141 east houston street · saturday morning · 9:00 am</div>
+</div>
+
+<!-- =========== PAGE =========== -->
+<div id="content">
+
+<nav class="top">
+  <div class="brand"><span class="dot"></span> indie building breakfast</div>
+  <div class="meta">141 e houston · 9:00 am · nyc</div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span> IRL · NYC ONLY · BYO LAPTOP</div>
+    <h1>you're invited to the <em>indie building</em> breakfast.</h1>
+    <p class="lede">141 east houston street. 9:00 am. coffee, eggs, and whatever you're shipping this week.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="#rsvp">RSVP →</a>
+      <a class="btn ghost" href="#about">what is this?</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="hero-image"><img src="/hero.jpg" alt="overhead diner breakfast: coffee cup, plate of eggs, open laptop, notebook, morning light"></div></div>
+</header>
+
+<section id="about" class="composed composed-manifesto">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> 00 / the gate</div>
+    <h2>no zoom. no livestream. no link in bio.</h2>
+    <p>this page won't even show you the rsvp form until your browser confirms you're in nyc. tap the button. allow location. if you're here, you're in. the address is a real diner on east houston. show up with the thing you're building.</p>
+  </div>
+</section>
+
+<section class="composed composed-narrative-quote">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> 01 / the invite</div>
+    <h2>indie building breakfast.</h2>
+    <div class="invite-card">
+      <div class="lines">
+        <div class="row"><span class="num">01</span> 141 east houston street</div>
+        <div class="row"><span class="num">02</span> 9:00 am, saturday morning</div>
+        <div class="row"><span class="num">03</span> bring: laptop, the thing you're building, an appetite</div>
+        <div class="row"><span class="num">04</span> leave with: 3 new friends who also can't stop shipping</div>
+      </div>
+      <div class="map"><img src="/map.jpg" alt="hand-drawn ink map of lower manhattan with a red dot at east houston"></div>
+    </div>
+  </div>
+</section>
+
+<section class="composed composed-list-grid">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> 02 / who comes</div>
+    <h2>the room.</h2>
+    <p>indie hackers, solo founders, weird-website people, side-project lifers — anyone who'd rather demo than pitch.</p>
+    <div class="list-grid">
+      <div class="item"><div class="num"><span class="dot"></span> 01</div><div class="label">solo devs</div><div class="note">shipping at 2am</div></div>
+      <div class="item"><div class="num"><span class="dot"></span> 02</div><div class="label">designers who code</div><div class="note">or code-ish</div></div>
+      <div class="item"><div class="num"><span class="dot"></span> 03</div><div class="label">writers building tools</div><div class="note">for themselves first</div></div>
+      <div class="item"><div class="num"><span class="dot"></span> 04</div><div class="label">ex-bigco escapees</div><div class="note">finally building the thing</div></div>
+    </div>
+    <div class="bench-img"><img src="/bench.jpg" alt="cluttered indie hacker workbench: keyboard, sticky notes, circuit board, mug"></div>
+  </div>
+</section>
+
+<section id="rsvp" class="composed composed-contact-card">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> 03 / rsvp</div>
+    <h2>tell us you're coming.</h2>
+    <p>name, email, and one short note about what you're building. tap the mic and just talk — we'll transcribe it. your name + what you're building shows up on the wall below. your email stays private.</p>
+
+    <form class="rsvp-form" id="rsvp-form" autocomplete="on">
+      <div class="field">
+        <label for="f-name">name</label>
+        <input id="f-name" name="name" type="text" required maxlength="60" placeholder="iqram, maciej, etc." autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="f-email">email <span style="text-transform:none;letter-spacing:0;color:var(--ink-mute)">(kept private)</span></label>
+        <input id="f-email" name="email" type="email" required maxlength="120" placeholder="you@domain.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="f-building">what are you building?</label>
+        <div class="voice-row">
+          <button type="button" id="mic-btn" class="mic-btn">🎙 hold mic →</button>
+          <span class="hint" id="mic-hint">tap to talk · talk for ~20s · you can edit before submit</span>
+        </div>
+        <textarea id="f-building" name="building" required maxlength="600" placeholder="a tiny tool for… / an app that… / i'm rewriting my own…"></textarea>
+      </div>
+      <div class="submit-row">
+        <button type="submit" id="submit-btn">send RSVP →</button>
+        <span id="form-status" class="form-status" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="wall" class="composed composed-archive-folios">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> 04 / the wall</div>
+    <h2>who's coming &amp; what they're building.</h2>
+    <p>updated live as people rsvp. names + projects only. no emails on the wall.</p>
+    <div id="wall-grid" class="wall"></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="egg"><img src="/egg.jpg" alt="single fried egg with a drop of red hot sauce"></div>
+  <h2>saturday morning. east houston. you and a laptop.</h2>
+  <p>if you're in nyc, come build in public, in person.</p>
+  <a class="btn" href="#rsvp">RSVP →</a>
+</section>
+
+<footer>
+  <div class="left"><span class="dot"></span> indie building breakfast · 141 e houston</div>
+  <div>made for @iqram · 2026</div>
+</footer>
+
+</div>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" class="watermark">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+<script>
+// ====== GATE ======
+const gate = document.getElementById('gate-overlay');
+const content = document.getElementById('content');
+const gateStatus = document.getElementById('gate-status');
+const gateGo = document.getElementById('gate-go');
+const gateHonor = document.getElementById('gate-honor');
+
+// NYC bounding box (rough): five boroughs
+const NYC_BBOX = { north: 40.917, south: 40.477, east: -73.700, west: -74.259 };
+
+function unlockSite(){
+  sessionStorage.setItem('ibb_gate_open','1');
+  gate.classList.add('hide');
+  content.classList.add('show');
+  setTimeout(()=>{ gate.style.display='none'; }, 700);
+  loadWall();
+}
+
+function inNYCBox(lat, lng){
+  return lat >= NYC_BBOX.south && lat <= NYC_BBOX.north && lng >= NYC_BBOX.west && lng <= NYC_BBOX.east;
+}
+
+async function reverseCheck(lat,lng){
+  // BigDataCloud free client-side reverse geocode
+  try{
+    const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`);
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j;
+  }catch(e){ return null }
+}
+
+gateGo.addEventListener('click', () => {
+  if (!('geolocation' in navigator)){
+    gateStatus.textContent = 'your browser blocks geolocation. use the honor button →';
+    gateStatus.className = 'gate-status err';
+    return;
+  }
+  gateStatus.textContent = 'asking your browser…';
+  gateStatus.className = 'gate-status';
+  gateGo.disabled = true;
+
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    const { latitude, longitude } = pos.coords;
+    const inBox = inNYCBox(latitude, longitude);
+    let stateOK = false;
+    const j = await reverseCheck(latitude, longitude);
+    if (j){
+      const st = (j.principalSubdivision||'').toLowerCase();
+      const stCode = (j.principalSubdivisionCode||'').toLowerCase();
+      const cc = (j.countryCode||'').toLowerCase();
+      stateOK = cc === 'us' && (st.includes('new york') || stCode.endsWith('ny'));
+    }
+    if (inBox || stateOK){
+      gateStatus.textContent = '✦ verified — opening the door.';
+      gateStatus.className = 'gate-status ok';
+      setTimeout(unlockSite, 700);
+    } else {
+      gateStatus.innerHTML = `not in nyc — sorry. (we got you near ${j ? (j.city || j.locality || 'somewhere else') : 'somewhere else'}.) this one's irl only.`;
+      gateStatus.className = 'gate-status err';
+      gateGo.disabled = false;
+    }
+  }, (err) => {
+    gateStatus.textContent = err.code === 1
+      ? 'location denied — use the honor button if you actually live here.'
+      : 'couldn\'t read your location — try again or use the honor button.';
+    gateStatus.className = 'gate-status err';
+    gateGo.disabled = false;
+  }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 });
+});
+
+gateHonor.addEventListener('click', () => {
+  if (confirm('on your honor: do you live in NYC and can you actually show up at 141 e houston?')) unlockSite();
+});
+
+if (sessionStorage.getItem('ibb_gate_open') === '1'){ unlockSite(); }
+
+// ====== VOICE ======
+const micBtn = document.getElementById('mic-btn');
+const micHint = document.getElementById('mic-hint');
+const buildingField = document.getElementById('f-building');
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false, finalText = '';
+
+if (!SR){
+  micBtn.disabled = true; micBtn.textContent = '🎙 mic unavailable';
+  micHint.textContent = 'your browser doesn\'t support voice — type instead.';
+} else {
+  rec = new SR();
+  rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = (e) => {
+    let interim = '';
+    for (let i=e.resultIndex; i<e.results.length; i++){
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal){ finalText += t + ' '; } else { interim += t; }
+    }
+    buildingField.value = (finalText + interim).trim();
+  };
+  rec.onerror = (e) => { micHint.textContent = 'mic error: ' + e.error; listening = false; micBtn.classList.remove('on'); micBtn.textContent='🎙 hold mic →'; };
+  rec.onend = () => { listening = false; micBtn.classList.remove('on'); micBtn.textContent = '🎙 hold mic →'; };
+  micBtn.addEventListener('click', () => {
+    if (!listening){
+      finalText = buildingField.value ? buildingField.value + ' ' : '';
+      try { rec.start(); listening = true; micBtn.classList.add('on'); micBtn.textContent = '◼ stop'; micHint.textContent = 'listening… talk for ~20s. tap stop when done.'; }
+      catch(err){ micHint.textContent = 'couldn\'t start mic — try the textbox.'; }
+    } else { rec.stop(); }
+  });
+}
+
+// ====== RSVP submit ======
+const form = document.getElementById('rsvp-form');
+const formStatus = document.getElementById('form-status');
+const submitBtn = document.getElementById('submit-btn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  formStatus.textContent = 'sending…'; formStatus.className = 'form-status';
+  submitBtn.disabled = true;
+  const data = {
+    name: document.getElementById('f-name').value.trim(),
+    email: document.getElementById('f-email').value.trim(),
+    building: document.getElementById('f-building').value.trim(),
+  };
+  if (!data.name || !data.email || !data.building){
+    formStatus.textContent = 'all three fields, please.'; formStatus.className = 'form-status err'; submitBtn.disabled=false; return;
+  }
+  try {
+    const r = await fetch('/api/rsvp', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data),
+    });
+    const j = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(j.error || ('http '+r.status));
+    formStatus.textContent = '✦ you\'re on the wall. see you saturday.';
+    formStatus.className = 'form-status ok';
+    form.reset();
+    finalText = '';
+    loadWall();
+  } catch (err){
+    formStatus.textContent = 'couldn\'t save: ' + err.message;
+    formStatus.className = 'form-status err';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+// ====== load wall ======
+async function loadWall(){
+  const grid = document.getElementById('wall-grid');
+  grid.innerHTML = '<div class="wall-empty">loading…</div>';
+  try {
+    const r = await fetch('/api/rsvps', { cache: 'no-store' });
+    const j = await r.json();
+    const items = (j.rsvps||[]).slice().reverse(); // newest first
+    if (!items.length){
+      grid.innerHTML = '<div class="wall-empty">be the first to rsvp.</div>';
+      return;
+    }
+    grid.innerHTML = items.map(it => {
+      const name = (it.name||'').replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'})[c]);
+      const building = (it.building||'').replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'})[c]);
+      const ts = it.ts ? new Date(it.ts).toLocaleDateString('en-US',{month:'short',day:'numeric'}) : '';
+      return `<div class="card"><div class="name">${name}</div><div class="building">${building}</div><div class="ts">rsvp · ${ts}</div></div>`;
+    }).join('');
+  } catch(e){
+    grid.innerHTML = '<div class="wall-empty">couldn\'t load the wall — try refreshing.</div>';
+  }
+}
+</script>
+</body>
+</html>
